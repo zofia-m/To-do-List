@@ -1,14 +1,20 @@
 import java.util.Objects;
 
 public class Task {
-    private int id;
-    private String title;
+    private final int id;
+    private final String title;
     private boolean isCompleted;
 
     public Task(int id, String title) {
         this.id = id;
         this.title = title;
         this.isCompleted = false;
+    }
+
+    public Task(int id, String title, boolean isCompleted) {
+        this.id = id;
+        this.title = title;
+        this.isCompleted = isCompleted;
     }
 
     public int getId() {
@@ -47,5 +53,9 @@ public class Task {
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
+    }
+
+    public String toCsv() {
+        return id + ";" + title + ";" + isCompleted;
     }
 }
